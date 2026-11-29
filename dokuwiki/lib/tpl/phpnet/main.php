@@ -41,6 +41,7 @@ ob_start();
 tpl_metaheaders();
 $HEAD_WIKI = ob_get_clean();
 $CSS = array("/styles/wiki.css");
+$HEAD_RAND = '<link rel="stylesheet" href="' . tpl_basedir() . 'css/phpnet.css?filemtime=' . filemtime(__DIR__ . '/css/phpnet.css') . '">';
 
 include __DIR__ . "/../../../shared/templates/header.inc";
 ?>

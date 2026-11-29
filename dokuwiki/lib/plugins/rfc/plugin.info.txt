@@ -1,0 +1,7 @@
+base   rfc
+author The PHP Group
+email  systems@php.net
+date   2026-11-29
+name   PHP RFC
+desc   Structured RFC header metadata and a generated RFC index with JSON and RSS feeds
+url    https://wiki.php.net/rfc

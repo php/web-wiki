@@ -1,0 +1,63 @@
+dl.plugin_rfc_header {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: .25em 1em;
+    margin: 0 0 1.5em;
+    padding: .75em 1em;
+    border: 1px solid __border__;
+    border-radius: 4px;
+    background: __background_alt__;
+    /* php.net's shared defaults.css styles every dl as a dark box with white text */
+    color: __text__;
+    opacity: 1;
+}
+
+dl.plugin_rfc_header dt {
+    font-weight: bold;
+    font-size: inherit;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+}
+
+dl.plugin_rfc_header dd {
+    margin: 0;
+    padding: 0 !important;
+}
+
+.plugin_rfc_status {
+    display: inline-block;
+    padding: 0 .5em;
+    border-radius: 3px;
+    font-weight: bold;
+    color: #fff;
+    background: #777;
+}
+
+.plugin_rfc_status_draft { background: #6c757d; }
+.plugin_rfc_status_under_discussion { background: #1f6feb; }
+.plugin_rfc_status_voting { background: #b35900; }
+.plugin_rfc_status_accepted,
+.plugin_rfc_status_implemented { background: #2a7d3a; }
+.plugin_rfc_status_declined { background: #b02a37; }
+
+.plugin_rfc_error {
+    margin: 0 0 1.5em;
+    padding: .5em 1em;
+    border: 1px solid #b02a37;
+    color: #b02a37;
+}
+
+table.plugin_rfc_index {
+    width: 100%;
+}
+
+table.plugin_rfc_index td:last-child {
+    white-space: nowrap;
+}
+
+.plugin_rfc_error ul {
+    margin: .25em 0 0 1.5em;
+}

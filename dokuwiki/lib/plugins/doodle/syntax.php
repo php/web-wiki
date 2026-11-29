@@ -49,8 +49,7 @@ require_once(DOKU_PLUGIN.'syntax.php');
  *
  * If closed=="true", then no one can vote anymore. The result will still be shown on the page.
  *
- * The doodle's data is saved in '<dokuwiki>/data/meta/title_of_vote.doodle'. The filename is the (masked) title.
- * This has the advantage that you can move your doodle to another page, without loosing the data.
+ * The doodle's data is saved in '<dokuwiki>/data/meta/<page id>.doodle.<masked title>', so it is bound to its page.
  */
 class syntax_plugin_doodle extends DokuWiki_Syntax_Plugin
 {
@@ -570,6 +569,10 @@ class syntax_plugin_doodle extends DokuWiki_Syntax_Plugin
      */
     function readDoodleDataFromFile() {
         $dfile     = $this->getDoodleFileName();
+        if (!file_exists($dfile)) {
+            // read-only fallback: writes always go to the page-bound file
+            $dfile = $this->getLegacyDoodleFileName();
+        }
         $doodle    = array();
         if (file_exists($dfile)) {
             $doodle = unserialize(file_get_contents($dfile));
@@ -605,10 +608,19 @@ class syntax_plugin_doodle extends DokuWiki_Syntax_Plugin
     }
 
     /**
-     * create unique filename for this doodle from its title.
-     * (replaces space with underscore etc.)
+     * create unique filename for this doodle from the current page and its title.
      */
     function getDoodleFileName() {
+        global $ID;
+        // no dots, so page "a" + title "b.doodle.c" can't collide with page "a.doodle.b" + title "c"
+        $titleId = str_replace(array(':', '.'), '_', cleanID($this->params['title']));
+        return metaFN($ID, '.doodle.' . $titleId);
+    }
+
+    /**
+     * filename shared by all doodles with the same title, regardless of page
+     */
+    function getLegacyDoodleFileName() {
         if (empty($this->params['title'])) {
           debout('Doodle must have title.');
           return 'doodle.doodle';

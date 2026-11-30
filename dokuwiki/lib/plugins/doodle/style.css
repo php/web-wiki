@@ -86,6 +86,12 @@ table.doodle__results .data_row:nth-child(even) {
 	background-color: #E2E4EF;
 }
 
-a.poll_action {
-	margin-right: 0 !important;
+button.poll_action {
+	margin: 0 0 0 .3em !important;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: __link__;
+	font: inherit;
+	cursor: pointer;
 }

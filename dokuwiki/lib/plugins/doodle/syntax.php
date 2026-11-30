@@ -319,14 +319,16 @@ class syntax_plugin_doodle extends DokuWiki_Syntax_Plugin
             if ($ACT == 'show' && $REV == false &&
                 $this->isAllowedToEditEntry($fullname))
             {
-                // the javascript source of these functions is in script.js
+                // keys are stored hsc()-encoded; the server re-encodes the submitted name
+                $name = hsc(htmlspecialchars_decode($fullname, ENT_QUOTES | ENT_HTML401));
+                // click handling is in script.js
                 $this->template['doodleData']["$fullname"]['editLinks'] =
-                   '<a class="poll_action" href="javascript:editEntry(\''.$formId.'\',\''.$fullname.'\')">'.
-                   '  <b title="edit entry">&#9998;</b>'.
-                   '</a>'.
-                   '<a class="poll_action" href="javascript:deleteEntry(\''.$formId.'\',\''.$fullname.'\')">'.
-                   '  <b title="delete entry">&#128465;</b>'.
-                   '</a>';
+                   '<button type="button" class="poll_action" data-doodle-action="edit__entry" data-doodle-name="'.$name.'" title="edit entry">'.
+                   '<b>&#9998;</b>'.
+                   '</button>'.
+                   '<button type="button" class="poll_action" data-doodle-action="delete__entry" data-doodle-name="'.$name.'" title="delete entry">'.
+                   '<b>&#128465;</b>'.
+                   '</button>';
             }
         }
 

@@ -12,6 +12,7 @@ if(!defined('DOKU_INC')) die();
 
 class auth_plugin_phpcvs extends auth_plugin_authplain {
 
+    protected $cnf;
 
     /**
      * Constructor.
@@ -37,7 +38,7 @@ class auth_plugin_phpcvs extends auth_plugin_authplain {
 
 
     /* There is no magic cookie, so don't trust it ! */
-  function trustExternal($user,$pass,$sticky=false){
+  public function trustExternal($user,$pass,$sticky=false){
       return false;
     }
 
@@ -49,12 +50,12 @@ class auth_plugin_phpcvs extends auth_plugin_authplain {
      *
      * @return  bool true or int error code
      */
-    function _setCVSUser($user){
+    public function _setCVSUser($user){
       $this->loadUserData();
       $this->users[$user]['pass'] = null;
       $this->users[$user]['name'] = $user;
       $this->users[$user]['mail'] = $user.'@php.net';
-      $grps = array('phpcvs');
+      $grps = ['phpcvs'];
       if (in_array($user, $this->cnf['admins'])) {
         $grps[] = 'admin';
       }
@@ -69,30 +70,30 @@ class auth_plugin_phpcvs extends auth_plugin_authplain {
      *
      * @return  bool true or int error code
      */
-    function _checkCVSPass($user, $pass = '')
+    public function _checkCVSPass($user, $pass = '')
     {
         static $userCache = [];
 
         if (!array_key_exists($user, $userCache)) {
             $post = http_build_query(
-                array(
+                [
                     "token" => getenv("dokuwikitoken"),
                     "username" => $user,
                     "password" => $pass,
-                ), '', '&'
+                ], '', '&'
             );
 
-            $opts = array(
+            $opts = [
                 "method" => "POST",
                 "header" => "Content-type: application/x-www-form-urlencoded",
                 "content" => $post,
-            );
+            ];
 
-            $ctx = stream_context_create(array("http" => $opts));
+            $ctx = stream_context_create(["http" => $opts]);
 
             $s = file_get_contents("https://main.php.net/fetch/cvsauth.php", false, $ctx);
 
-            $a = unserialize($s);
+            $a = unserialize($s, ['allowed_classes' => false]);
             $userCache[$user] = $a;
         } else {
             $a = $userCache[$user];
@@ -122,7 +123,7 @@ class auth_plugin_phpcvs extends auth_plugin_authplain {
      *
      * @return  bool
      */
-    function checkPass($user,$pass){
+    public function checkPass($user,$pass){
       $cvs_reply = $this->_checkCVSPass($user,$pass);
 
       if ($cvs_reply === true) {
@@ -147,14 +148,14 @@ class auth_plugin_phpcvs extends auth_plugin_authplain {
      *
      * @author  Andreas Gohr <andi@splitbrain.org>
      */
-    function getUserData($user, $requireGroups = true){
+    public function getUserData($user, $requireGroups = true){
       $cvs_reply = $this->_checkCVSPass($user);
       if ($cvs_reply === 2) {
         $this->_setCVSUser($user);
       }
 
       if($this->users === null) $this->loadUserData();
-      return isset($this->users[$user]) ? $this->users[$user] : false;
+      return $this->users[$user] ?? false;
     }
 
     /**
@@ -164,8 +165,8 @@ class auth_plugin_phpcvs extends auth_plugin_authplain {
      *  @param   array  $users   array of users to be deleted
      *  @return  int             the number of users deleted
      */
-    function deleteUsers($users) {
-      $deleted = array();
+    public function deleteUsers($users) {
+      $deleted = [];
       foreach ($users as $key => $user) {
         $cvs_reply = $this->_checkCVSPass($user);
         // user exists because we got a password mismatch error

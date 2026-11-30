@@ -22,7 +22,7 @@ class syntax_plugin_phplinks extends DokuWiki_Syntax_Plugin
      *
      * @return string
      */
-    function getType()
+    public function getType()
     {
         return 'substition';
     }
@@ -34,7 +34,7 @@ class syntax_plugin_phplinks extends DokuWiki_Syntax_Plugin
      *
      * @link https://www.dokuwiki.org/devel:parser:getsort_list
      */
-    function getSort()
+    public function getSort()
     {
         return 299;
     }
@@ -46,7 +46,7 @@ class syntax_plugin_phplinks extends DokuWiki_Syntax_Plugin
      *
      * @return void
      */
-    function connectTo($mode)
+    public function connectTo($mode)
     {
         $this->Lexer->addSpecialPattern(
             '\[\[[-a-z]+\@\d+[^\]]*\]\]', $mode, 'plugin_phplinks'
@@ -63,17 +63,17 @@ class syntax_plugin_phplinks extends DokuWiki_Syntax_Plugin
      *
      * @return void
      */
-    function handle($match, $state, $pos, Doku_Handler $handler)
+    public function handle($match, $state, $pos, Doku_Handler $handler)
     {
         preg_match('/\[\[([-a-z]+)\@(\d+)\|?([^\]]*)\]\]/', $match, $matches);
         if ($matches[1] == 'bugid') {
-            $name = $matches[3] ? $matches[3] : 'bug #' . $matches[2];
+            $name = $matches[3] ?: 'bug #' . $matches[2];
             $url = 'http://bugs.php.net/bug.php?id=' . $matches[2];
         } else {
-            $name = $matches[3] ? $matches[3] : 'ml#' . $matches[2];
+            $name = $matches[3] ?: 'ml#' . $matches[2];
             $url = 'http://marc.info/?l=' . $matches[1] . '&m=' . $matches[2];
         }
-        return array($name, $url);
+        return [$name, $url];
     }
 
     /**
@@ -85,7 +85,7 @@ class syntax_plugin_phplinks extends DokuWiki_Syntax_Plugin
      *
      * @return void
      */
-    function render($mode, Doku_Renderer $renderer, $data)
+    public function render($mode, Doku_Renderer $renderer, $data)
     {
         if ($mode == 'xhtml') {
             $renderer->doc .= $this->_renderLink($renderer, $data[0], $data[1]);
@@ -109,7 +109,7 @@ class syntax_plugin_phplinks extends DokuWiki_Syntax_Plugin
     {
         global $conf;
 
-        $link = array(
+        $link = [
             'target' => $conf['target']['wiki'],
             'style'  => '',
             'pre'    => '',
@@ -119,7 +119,7 @@ class syntax_plugin_phplinks extends DokuWiki_Syntax_Plugin
             'url'    => $url,
             'name'   => $name,
             'title'  => $renderer->_xmlEntities($name)
-        );
+        ];
         return $renderer->_formatLink($link);
     }
 }

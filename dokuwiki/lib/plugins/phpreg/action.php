@@ -39,7 +39,7 @@ class action_plugin_phpreg extends DokuWiki_Action_Plugin
             'BEFORE',
             $this,
             'handle_act_preprocess',
-            array()
+            []
         );
     }
 
@@ -82,7 +82,7 @@ class action_plugin_phpreg extends DokuWiki_Action_Plugin
         if ($act != 'register' || !isset($_POST['save'])) {
             return;
         }
-        $spam = isset($_POST['spam']) ? $_POST['spam'] : '';
+        $spam = $_POST['spam'] ?? '';
         $spam = trim(preg_replace('/[\x00-\x1f:<>&%,;]+/', '', $spam));
         if ($spam != 'internals@lists.php.net') {
             msg("That wasn't the answer we were expecting", -1);

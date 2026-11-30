@@ -14,33 +14,33 @@ header('X-UA-Compatible: IE=edge,chrome=1');
 $hasSidebar = page_findnearest($conf['sidebar']);
 $showSidebar = $hasSidebar && ($ACT=='show');
 $TITLE = tpl_pagetitle(null, true);
-$SEARCH    = array(
+$SEARCH    = [
  "method"      => "get",
  "action"      => "/start",
  "placeholder" => "Search",
  "name"        => "id",
- "hidden"      => array(array("name" => "do", "value" => "search")),
+ "hidden"      => [["name" => "do", "value" => "search"]],
 
-);
+];
 
 if (empty($_SERVER['REMOTE_USER'])) {
-    $LINKS = array(
-        array("href" => "?do=login",    "text" => "Login",),
-        array("href" => "?do=register", "text" => "Register", ),
-    );
+    $LINKS = [
+        ["href" => "?do=login",    "text" => "Login",],
+        ["href" => "?do=register", "text" => "Register", ],
+    ];
 } else {
     $name = hsc($INFO['userinfo']['name']).' ('.hsc($_SERVER['REMOTE_USER']). ')';
-    $LINKS = array(
-        array("href" => "?do=edit",     "text" => "Edit this page",),
-        array("href" => "?do=admin",    "text" => "Admin",),
-        array("href" => "?do=logout&sectok=" . urlencode(getSecurityToken()), "text" => "Logout",),
-        array("href" => "?do=profile",  "text" => $name,),
-    );
+    $LINKS = [
+        ["href" => "?do=edit",     "text" => "Edit this page",],
+        ["href" => "?do=admin",    "text" => "Admin",],
+        ["href" => "?do=logout&sectok=" . urlencode(getSecurityToken()), "text" => "Logout",],
+        ["href" => "?do=profile",  "text" => $name,],
+    ];
 }
 ob_start();
 tpl_metaheaders();
 $HEAD_WIKI = ob_get_clean();
-$CSS = array("/styles/wiki.css");
+$CSS = ["/styles/wiki.css"];
 
 include __DIR__ . "/../../../shared/templates/header.inc";
 ?>

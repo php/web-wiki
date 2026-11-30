@@ -303,7 +303,7 @@ class syntax_plugin_doodle extends DokuWiki_Syntax_Plugin
                   $this->template['doodleData']["$fullname"]['username'] = $userData['username'];
                 }
                 if (in_array($col, $userData['choices'])) {
-                    $timeLoc = strftime($conf['dformat'], $userData['time']);  // localized time of vote
+                    $timeLoc = dformat($userData['time']);  // localized time of vote
                     $this->template['doodleData']["$fullname"]['choice'][$col] =
                         '<td class="data_data" style="background-color:#AFA"><img src="'.DOKU_BASE.'lib/images/success.png" title="'.$timeLoc.'"></td>';
                     $this->template['count']["$col"]++;
